@@ -1,4 +1,4 @@
-name: Publish Free Couch Instagram gallery
+name: Publish Free Couch Weekly Schedule
 on:
   push:
     branches: [main]
@@ -18,6 +18,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Prepare newest schedule images (if uploaded using GitHub)
+        run: python scripts/build_schedule_from_uploads.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
