@@ -1,17 +1,25 @@
-# Free Couch — Latest Instagram Post Gallery
+# Free Couch Schedule — Local Windows Folder Sync
 
-This public gallery displays the **newest post from [@Freak_Ouch](https://www.instagram.com/Freak_Ouch/)**. No hashtag is required. A regular photo, all images in a carousel, or a Reel/video thumbnail can appear.
+This gallery now uses **schedule images from your own Windows PC**, not Instagram. It is designed to be the destination of the "Weekly Schedule" panel on [Free_Couch_ on Twitch](https://www.twitch.tv/Free_Couch_/about).
 
-## Website
-Once GitHub Pages is set to **GitHub Actions**, it publishes to:
+**Public gallery (after enabling GitHub Pages):**
 https://freecouch420.github.io/free-couch-schedule/
 
-## Connect Instagram
-1. Authorize the Creator account @Freak_Ouch through Meta's Instagram API with Instagram Login and permission `instagram_business_basic`.
-2. Go to Settings → Secrets and variables → Actions and create secret `INSTAGRAM_ACCESS_TOKEN` with the authorized token. **Never commit or share the token publicly.**
-3. Open Actions → **Fetch latest Free Couch Instagram post** → Run workflow. Automatic updates also run every six hours.
-4. The sync commits the current image(s) and `site/data/schedules.json`. The publishing workflow then updates GitHub Pages.
+## Weekly routine
 
-A newer unrelated Instagram post will also replace the schedule image. A failed download preserves the previously published content. Instagram tokens must be refreshed before they expire.
+1. Put your own schedule pictures in `Documents\Free Couch Schedule Images` on your Windows PC.
+2. Remove last week's images from the folder.
+3. Keep `Start_Free_Couch_Schedule_Sync.bat` running until it says `PUBLISHED`. You can close it afterward.
+4. The GitHub Pages site updates after the Pages deployment completes. The Twitch panel URL never needs to change.
 
-A normal Twitch About panel can link to the site; showing an automatically changing gallery inside Twitch itself requires a separately tested and approved Panel Extension.
+Filenames control order: `01.png`, `02.png`, etc. Up to twelve images per week. Art is uploaded unchanged.
+
+## First-time setup
+Get the **Free Couch PC Folder to Twitch Schedule Gallery** kit from the chat, extract its ZIP, install [GitHub CLI](https://cli.github.com/), and authenticate via `gh auth login` as **FreeCouch420**. No password or token is stored in the script.
+
+Enable Pages in [repository Settings → Pages](https://github.com/FreeCouch420/free-couch-schedule/settings/pages), Source = **GitHub Actions**.
+
+The gallery reads `site/data/schedules.json`, which is updated by the Windows sync utility. The sync only runs while the utility is open, but the last published images stay available online.
+
+## Twitch placement
+A regular Twitch About panel cannot execute a live gallery. Make one static "Weekly Schedule" panel and link it to the URL above. To display the changing pictures *within* Twitch, you'd need a Twitch Panel Extension, not a regular panel. To show pictures *on the stream video*, a Streamlabs Browser Source can use a local HTML slideshow directly.
